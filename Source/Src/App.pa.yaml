@@ -1,0 +1,33 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    OnStart: |-
+      =ClearCollect(board,Sequence(100,100,-1));
+      ClearCollect(
+          snumbers,
+          {Head: 99, Tail: 7, Step: -92},
+          {Head: 95, Tail: 56, Step: -39},
+          {Head: 89, Tail: 53, Step: -36},
+          {Head: 76, Tail: 43, Step: -33},
+          {Head: 66, Tail: 45, Step: -21},
+          {Head: 54, Tail: 34, Step: -20},
+          {Head: 27, Tail: 5, Step: -22}
+      );ClearCollect(
+          lnumbers,
+          {Top: 25, Bottom: 4, Step: 21},
+          {Top: 46, Bottom: 13, Step: 33},
+          {Top: 42, Bottom: 21, Step: 21},
+          {Top: 66, Bottom: 34, Step: 32},
+          {Top: 67, Bottom: 48, Step: 19},
+          {Top: 72, Bottom: 52, Step: 20},
+          {Top: 92, Bottom: 74, Step: 18},
+          {Top: 98, Bottom: 80, Step: 18}
+      )
+    Theme: =PowerAppsTheme

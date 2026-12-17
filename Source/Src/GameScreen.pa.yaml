@@ -1,0 +1,337 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  GameScreen:
+    Properties:
+      OnVisible: |-
+        =Concurrent(
+            Clear(playerADiceRolls),
+            UpdateContext({playerAdicerollNumber:Blank()}),
+            UpdateContext({playerATotalSum:Blank()})
+        )
+    Children:
+      - ScreenContainer1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =10
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - Header1:
+                      Control: Header@0.0.44
+                      Properties:
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Logo: ='Snake-unscreen_1'
+                        OnSelectLogo: =Navigate(WelcomeScreen,ScreenTransition.CoverRight)
+                        Title: |-
+                          ="Snake & Ladder 🐍🪜"
+            - MainContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - Container1:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+                        - gal_board:
+                            Control: Gallery@2.15.0
+                            Variant: Vertical
+                            Properties:
+                              BorderThickness: =1
+                              DisplayMode: =DisplayMode.View
+                              Fill: =RGBA(214, 221, 224, 1)
+                              Height: =635
+                              Items: =board
+                              ShowScrollbar: =false
+                              TemplateSize: =58
+                              Width: =665
+                              WrapCount: =10
+                            Children:
+                              - lbl_boardNumbers:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Align: =Align.Center
+                                    Fill: |-
+                                      =If(
+                                          ThisItem.Value in ShowColumns(
+                                              snumbers,
+                                              Head
+                                          ),
+                                          Color.OrangeRed,
+                                          If(
+                                              ThisItem.Value in ShowColumns(
+                                                  lnumbers,
+                                                  Bottom
+                                              ),
+                                              Color.Green,
+                                              Color.White
+                                          )
+                                      )
+                                    Height: =Parent.TemplateHeight
+                                    OnSelect: =Select(Parent)
+                                    Text: =ThisItem.Value
+                                    Width: =Parent.TemplateWidth
+                              - img_start:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Height: =58
+                                    Image: =start
+                                    OnSelect: =Select(Parent)
+                                    Visible: =ThisItem.Value = 1
+                                    Width: =61
+                              - img_finish:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Height: =58
+                                    Image: =finish
+                                    OnSelect: =Select(Parent)
+                                    Visible: =ThisItem.Value =100
+                                    Width: =61
+                              - img_snake:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Height: =58
+                                    Image: ='Snake-unscreen'
+                                    OnSelect: =Select(Parent)
+                                    Visible: =ThisItem.Value in ShowColumns(snumbers,Head)
+                                    Width: =61
+                              - img_ladder:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Height: =58
+                                    Image: ='Tenor-unscreen'
+                                    OnSelect: =Select(Parent)
+                                    Visible: =ThisItem.Value in ShowColumns(lnumbers,Bottom)
+                                    Width: =61
+                              - img_playerA:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Height: =40
+                                    Image: =PlayerImage
+                                    OnSelect: =Select(Parent)
+                                    Visible: =ThisItem.Value =playerATotalSum
+                                    Width: =40
+                                    X: =Parent.TemplateWidth/2-Self.Width/2
+                                    Y: =Parent.TemplateHeight/2-Self.Height/2
+                        - btn_playerADiceRoll:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              Height: =61
+                              OnSelect: |-
+                                =UpdateContext({playerAdicerollNumber:RandBetween(1,6)});
+                                Collect(playerADiceRolls,playerAdicerollNumber);
+                                UpdateContext({playerATotalSum:Sum(playerADiceRolls,Value)});
+                                If(
+                                    playerATotalSum > 100,
+                                    Notify($"You are going beyond the limit of the board 😆..Stay within Limit.Your dice number was {playerAdicerollNumber}",NotificationType.Warning);Remove(playerADiceRolls,Last(playerADiceRolls)),
+                                    If(
+                                        playerATotalSum = 100,
+                                        Notify("Game End..You are the winner",NotificationType.Success);
+                                        UpdateContext({playagainScreen:false});
+                                        UpdateContext({playagainScreen:true}),
+                                        Select(hiddenPlayerAbtn)
+                                    )
+                                )
+                              Text: ="Player A Dice Roll"
+                              Width: =206
+                              X: =753
+                              Y: =84
+                        - lbl_playerADiceRollNumber:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Fill: =RGBA(214, 221, 224, 1)
+                              Text: =playerAdicerollNumber
+                              Width: =206
+                              X: =753
+                              Y: =170
+                        - btn_playerBDiceRoll:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              Height: =61
+                              OnSelect: =UpdateContext({playerBdicerollNumber:RandBetween(1,6)})
+                              Text: ="Player B Dice Roll"
+                              Width: =206
+                              X: =753
+                              Y: =384
+                        - lbl_playerBDiceRollNumber:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Fill: =RGBA(214, 221, 224, 1)
+                              Text: =playerAdicerollNumber
+                              Width: =206
+                              X: =753
+                              Y: =478
+                        - hiddenPlayerAbtn:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              Height: =61
+                              OnSelect: |-
+                                =If(
+                                    playerATotalSum in ShowColumns(snumbers,Head),
+                                    Collect(playerADiceRolls,LookUp(snumbers,Head=playerATotalSum).Step);
+                                    Notify("Snake Bite 🐍....HEAD SPINNING....",NotificationType.Information);
+                                    UpdateContext({playerATimer:false});UpdateContext({playerATimer:true}),
+                                    If(
+                                        playerATotalSum in ShowColumns(lnumbers,Bottom),
+                                        Collect(playerADiceRolls,LookUp(lnumbers,Bottom=playerATotalSum).Step);
+                                        Notify("Ladder Found 🪜....CLIMBING QUICKLY....",NotificationType.Information);
+                                        UpdateContext({playerATimer:false});UpdateContext({playerATimer:true})
+                                    )
+                                )
+                              Text: ="hiddenplayerAbtn"
+                              Width: =206
+                              X: =1006
+                              Y: =84
+                        - timer_PlayerA:
+                            Control: Timer@2.1.1
+                            Properties:
+                              Duration: =4000
+                              OnTimerEnd: =UpdateContext({playerATotalSum:Sum(playerADiceRolls,Value)})
+                              Reset: =true
+                              Start: =playerATimer
+                              X: =1158
+                        - Table1:
+                            Control: Table@1.0.278
+                            Properties:
+                              Height: =441
+                              Items: =playerADiceRolls
+                              Width: =328
+                              X: =989
+                              Y: =192
+                            Children:
+                              - Value1:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Value"
+                                    FieldName: ="Value"
+                                    FieldType: ="n"
+                                    Order: =1
+                        - Rectangle1:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              Height: =596
+                              Width: =3
+                              X: =676
+                              Y: =20
+                        - Rectangle2:
+                            Control: Rectangle@2.3.0
+                            Group: grp_playagainWindow
+                            Properties:
+                              Fill: =RGBA(128,171,255,1)
+                              Height: =635
+                              Visible: =playagainScreen
+                              Width: =1318
+                        - gif_playagain:
+                            Control: Image@2.2.3
+                            Group: grp_playagainWindow
+                            Properties:
+                              Height: =518
+                              Image: ='game-fun'
+                              Visible: =playagainScreen
+                              Width: =989
+                              X: =164
+                              Y: =117
+                        - lbl_playagain:
+                            Control: Label@2.5.1
+                            Group: grp_playagainWindow
+                            Properties:
+                              Align: =Align.Center
+                              Font: =Font.Verdana
+                              FontWeight: =FontWeight.Bold
+                              Height: =44
+                              Size: =25
+                              Text: ="PLAY AGAIN ??"
+                              Visible: =playagainScreen
+                              Width: =355
+                              X: =481
+                              Y: =73
+                        - btn_playagainYES:
+                            Control: Classic/Button@2.2.0
+                            Group: grp_playagainWindow
+                            Properties:
+                              BorderThickness: =0
+                              Color: =Color.GreenYellow
+                              Fill: =Color.Black
+                              OnSelect: |-
+                                =Concurrent(
+                                    Clear(playerADiceRolls),
+                                    UpdateContext({playerAdicerollNumber:Blank()}),
+                                    UpdateContext({playerATotalSum:Blank()})
+                                )
+                              Text: ="YES"
+                              Visible: =playagainScreen
+                              X: =481
+                              Y: =134
+                        - btn_playagainNO:
+                            Control: Classic/Button@2.2.0
+                            Group: grp_playagainWindow
+                            Properties:
+                              BorderThickness: =0
+                              Color: =Color.Red
+                              Fill: =Color.Black
+                              OnSelect: =Notify("Taking you back to Welcome Screen",NotificationType.Information,2000);Navigate(WelcomeScreen,ScreenTransition.CoverRight)
+                              Text: ="NO"
+                              Visible: =playagainScreen
+                              X: =703
+                              Y: =134
