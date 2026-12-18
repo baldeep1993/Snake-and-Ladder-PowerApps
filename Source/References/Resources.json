@@ -22,7 +22,7 @@
       "Path": "Assets\\Images\\7e0ee714-73b0-4860-96b4-0ac7579baf43.png",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/N2UwZWU3MTQtNzNiMC00ODYwLTk2YjQtMGFjNzU3OWJhZjQz.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T18%3A33%3A59Z&ske=2026-12-18T18%3A48%3A59Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T18%3A48%3A59Z&sr=b&sp=r&sig=nyva9gbbXD%2FoGqdxrUje%2FEuye0vzvtrk0jpnQclwqzk%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/N2UwZWU3MTQtNzNiMC00ODYwLTk2YjQtMGFjNzU3OWJhZjQz.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A06Z&ske=2026-12-19T18%3A50%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A06Z&sr=b&sp=r&sig=ZsxHI4xDCsIYV6PDn%2FJRxTw%2B%2BTkaOX3e2YOeDjueQuY%3D"
     },
     {
       "Name": "start",
@@ -34,7 +34,7 @@
       "Path": "Assets\\Images\\0ea075a7-15c9-468a-852b-3efa7c8cac53.png",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/MGVhMDc1YTctMTVjOS00NjhhLTg1MmItM2VmYTdjOGNhYzUz.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T18%3A33%3A59Z&ske=2026-12-18T18%3A48%3A59Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T18%3A48%3A59Z&sr=b&sp=r&sig=79gwBxqMlLvrj6m4WElmMcVS8Ifdj0fzcNMKx1YHdtA%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/MGVhMDc1YTctMTVjOS00NjhhLTg1MmItM2VmYTdjOGNhYzUz.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A06Z&ske=2026-12-19T18%3A50%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A06Z&sr=b&sp=r&sig=wPT7Xv2PLBOEs6flIJzvwspkH166kTox9aus7vDjp5U%3D"
     },
     {
       "Name": "finish",
@@ -46,7 +46,7 @@
       "Path": "Assets\\Images\\c70b4c99-4ce2-4f7d-ae97-bc0f2fc35959.png",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/YzcwYjRjOTktNGNlMi00ZjdkLWFlOTctYmMwZjJmYzM1OTU5.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T18%3A33%3A59Z&ske=2026-12-18T18%3A48%3A59Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T18%3A48%3A59Z&sr=b&sp=r&sig=cc3WflQkgYB7tJ9OKYG%2BlC2LAr7QXV258BoQ3rHbp3g%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/YzcwYjRjOTktNGNlMi00ZjdkLWFlOTctYmMwZjJmYzM1OTU5.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A06Z&ske=2026-12-19T18%3A50%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A06Z&sr=b&sp=r&sig=C92zTIGfBrIGNcQ7cc1795NNgiPxmnjMLq6FkPDb3q4%3D"
     },
     {
       "Name": "PlayerImage",
@@ -58,7 +58,7 @@
       "Path": "Assets\\Images\\acba4acb-870e-4fa6-a40a-490b61bcd429.png",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/YWNiYTRhY2ItODcwZS00ZmE2LWE0MGEtNDkwYjYxYmNkNDI5.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T18%3A33%3A59Z&ske=2026-12-18T18%3A48%3A59Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T18%3A48%3A59Z&sr=b&sp=r&sig=5jZxerstIF1gxBs9tVP3rX1X%2FK%2BLlb2TIvPOsT2WnqY%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/YWNiYTRhY2ItODcwZS00ZmE2LWE0MGEtNDkwYjYxYmNkNDI5.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A06Z&ske=2026-12-19T18%3A50%3A06Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A06Z&sr=b&sp=r&sig=U%2B%2BUXS3tB2MJVgW%2FvWC6cdbHhxhCGgBM6mJq11LVHgw%3D"
     },
     {
       "Name": "Tenor-unscreen",
@@ -70,7 +70,7 @@
       "Path": "Assets\\Images\\e4dddb7c-aa3b-4101-b084-e78ef1a943f7.gif",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/ZTRkZGRiN2MtYWEzYi00MTAxLWIwODQtZTc4ZWYxYTk0M2Y3.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T18%3A33%3A59Z&ske=2026-12-18T18%3A48%3A59Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T18%3A48%3A59Z&sr=b&sp=r&sig=7FSBLqgWMK%2BCqaWHlIZOi3gIwT%2BjQWf6XmZfd7fyFbs%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/ZTRkZGRiN2MtYWEzYi00MTAxLWIwODQtZTc4ZWYxYTk0M2Y3.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A07Z&ske=2026-12-19T18%3A50%3A07Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A07Z&sr=b&sp=r&sig=eXcDFfMHL%2BgVvDMWDd8SZy4uqHu1qQWhZou1VMc0g4k%3D"
     },
     {
       "Name": "Snake-unscreen",
@@ -82,7 +82,7 @@
       "Path": "Assets\\Images\\afa99a61-58f3-48b0-b4f9-f8c2618c3e92.gif",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/YWZhOTlhNjEtNThmMy00OGIwLWI0ZjktZjhjMjYxOGMzZTky.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T18%3A33%3A59Z&ske=2026-12-18T18%3A48%3A59Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T18%3A48%3A59Z&sr=b&sp=r&sig=nkqbDleJ9lOe6Zq3wJBXJekrhBP%2BpSpSbYDTce6cK6c%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/YWZhOTlhNjEtNThmMy00OGIwLWI0ZjktZjhjMjYxOGMzZTky.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A07Z&ske=2026-12-19T18%3A50%3A07Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A07Z&sr=b&sp=r&sig=qzc6DsTwwDigWbdkEPQgPPkbGArlZeOUqixW7zLfd%2Fc%3D"
     },
     {
       "Name": "dice",
@@ -94,7 +94,7 @@
       "Path": "Assets\\Images\\50ade8a4-5dee-455b-be63-9d02b1baa8c0.gif",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/ODNkNjljMDEtZjhlMi00MWI4LTkyOGYtNDkzZjllYmZmNGE2.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T18%3A35%3A00Z&ske=2026-12-18T18%3A50%3A00Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T18%3A50%3A00Z&sr=b&sp=r&sig=3bFVi5EvEhPy2RGOgKd8FoSZsHRxk46OuI5yt9RH77I%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/NTBhZGU4YTQtNWRlZS00NTViLWJlNjMtOWQwMmIxYmFhOGMw.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A07Z&ske=2026-12-19T18%3A50%3A07Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A07Z&sr=b&sp=r&sig=yy67xJG7smdMsr9WGS8vDvfR2Rmy6pT8oeBnPv%2FlvYw%3D"
     },
     {
       "Name": "Snake-unscreen_1",
@@ -106,7 +106,7 @@
       "Path": "Assets\\Images\\8baaf69b-6c01-4cc1-b548-94fabf7cfc2b.gif",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/ZDBkMzdiZWEtZGI4MS00ZGU1LWE1ZWYtZTBmZDM1ZGZlZjUz.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T18%3A35%3A28Z&ske=2026-12-18T18%3A50%3A28Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T18%3A50%3A28Z&sr=b&sp=r&sig=cGJPWzT4wp%2F5ER2VFv3z8RZgL4MzRXOcQdvWnivvo1Q%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/OGJhYWY2OWItNmMwMS00Y2MxLWI1NDgtOTRmYWJmN2NmYzJi.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A07Z&ske=2026-12-19T18%3A50%3A07Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A07Z&sr=b&sp=r&sig=Y%2B1GW%2BXlu66p3xkPcg%2FeHVt8xb8wJSSLnTM9qpJX%2B0s%3D"
     },
     {
       "Name": "game-fun",
@@ -118,7 +118,7 @@
       "Path": "Assets\\Images\\54d2a1fd-8023-4324-99ca-f816fa484098.gif",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/NWRiZTAyM2ItNjg2ZC00YzZkLTk3OGQtZTJhZGJlNzU0MzYz.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T19%3A21%3A28Z&ske=2026-12-18T19%3A36%3A28Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T19%3A36%3A28Z&sr=b&sp=r&sig=VH%2FmHUFF9I%2BihjAM0dbWOcu4iT7SRKr%2FATmbOFSNGvQ%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/NTRkMmExZmQtODAyMy00MzI0LTk5Y2EtZjgxNmZhNDg0MDk4.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A07Z&ske=2026-12-19T18%3A50%3A07Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A07Z&sr=b&sp=r&sig=bdxZYBlaSMrtzJweDjNLI29XJBLC5rpbkdHRIa3pqQ0%3D"
     },
     {
       "Name": "snake&ladderwelcomescreen",
@@ -130,7 +130,7 @@
       "Path": "Assets\\Images\\917087ac-e63d-4481-b6a5-5690ba5c16cc.gif",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/OTc3ODJmMjEtZmI5Yy00ZGZhLTk3N2UtMDc0YzkyNDdjMzdk.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T19%3A34%3A29Z&ske=2026-12-18T19%3A49%3A29Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T19%3A49%3A29Z&sr=b&sp=r&sig=5ARHO6BPNjZVSDbOAIZb%2FXJrQE7F9moY3nY8rA44zVs%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/OTE3MDg3YWMtZTYzZC00NDgxLWI2YTUtNTY5MGJhNWMxNmNj.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A07Z&ske=2026-12-19T18%3A50%3A07Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A07Z&sr=b&sp=r&sig=Rdbggq8MkBJ2AyviRVXTP9e4tNRxN6TpsKdIu4gwW7w%3D"
     },
     {
       "Name": "images",
@@ -142,7 +142,7 @@
       "Path": "Assets\\Images\\d081bcf2-48e4-49aa-881b-16e95e28a3bb.png",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/ODYzMDc0M2ItMmRhZS00YjQyLWE5ZDAtYzUyY2UzOWY0NGU1.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T19%3A34%3A42Z&ske=2026-12-18T19%3A49%3A42Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T19%3A49%3A42Z&sr=b&sp=r&sig=2%2BLH6lsVkGv9IB1pZcYgtFQvzis3LjECK73WVukyigs%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/ZDA4MWJjZjItNDhlNC00OWFhLTg4MWItMTZlOTVlMjhhM2Ji.png?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A07Z&ske=2026-12-19T18%3A50%3A07Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A07Z&sr=b&sp=r&sig=biW3olpuJ6spXn6Nkl6o0T3jRSkMGqsSbSDLl0b0qYU%3D"
     },
     {
       "Name": "images_1",
@@ -154,7 +154,7 @@
       "Path": "Assets\\Images\\d488e76a-d231-4fee-aeb5-8fcc4127bfa8.jpg",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/MmFlMDM3NTgtMTIyMi00YTdmLTkyZWQtY2MzOWQ3MmU5Mjdj.jpg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T19%3A34%3A59Z&ske=2026-12-18T19%3A49%3A59Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T19%3A49%3A59Z&sr=b&sp=r&sig=DHeelh7kA1ZTiJedD%2FdQqOsNvc%2BYOhye7I0BVXYp5qA%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/ZDQ4OGU3NmEtZDIzMS00ZmVlLWFlYjUtOGZjYzQxMjdiZmE4.jpg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A07Z&ske=2026-12-19T18%3A50%3A07Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A07Z&sr=b&sp=r&sig=9mY1bxfXRggLUELvzx%2BL5Jfq%2FVxboF0z7qH07757gVo%3D"
     },
     {
       "Name": "fun-snake-and-ladder-game-board-for-kids-vector",
@@ -162,11 +162,47 @@
       "IsSampleData": false,
       "IsWritable": false,
       "Type": "ResourceInfo",
-      "FileName": "ef73c7ce-efa4-42bc-8d4b-6e1997958e8b.jpg",
-      "Path": "Assets\\Images\\ef73c7ce-efa4-42bc-8d4b-6e1997958e8b.jpg",
+      "FileName": "d381efbc-5129-482b-855d-4ac58e71597f.jpg",
+      "Path": "Assets\\Images\\d381efbc-5129-482b-855d-4ac58e71597f.jpg",
       "Content": "Image",
       "ResourceKind": "LocalFile",
-      "RootPath": "https://dsprdil101sin.blob.core.windows.net/e552b1a9-be79-473a-a9d7-fcfcb31f4030-1/resource/ODY5NDY5ZDUtYzZlZi00ZDQ3LTk1YzgtZDM1ZDc4YWIxZDQ0.jpg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-17T19%3A37%3A33Z&ske=2026-12-18T19%3A52%3A33Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-18T19%3A52%3A33Z&sr=b&sp=r&sig=5PwVogPpvk0bSx5wlP3B1jtLT2LHiD%2BI0Rhouyi4bEE%3D"
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/ZjA3N2VhNTYtOTFmMS00MjY3LTgzM2UtYTQ1ZGE3MWUzZjZl.jpg?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A35%3A49Z&ske=2026-12-19T18%3A50%3A49Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A50%3A49Z&sr=b&sp=r&sig=PfdMrOttbqdInUzu7h6BgYcyjEpoZcXPuFXdpzUTk28%3D"
+    },
+    {
+      "Name": "clickhere",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "28bb7c05-5f14-4475-afa5-079852cc1e60.gif",
+      "Path": "Assets\\Images\\28bb7c05-5f14-4475-afa5-079852cc1e60.gif",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/Y2ExOTg1MDAtMGRlYy00MzEwLTg4ZTItYzVmMDQyZjg2ZmE2.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A43%3A31Z&ske=2026-12-19T18%3A58%3A31Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T18%3A58%3A31Z&sr=b&sp=r&sig=bzE%2BBCpPY0U%2FeNaOakWwZWEXwdqK8JsP5ZF%2FndzWiYc%3D"
+    },
+    {
+      "Name": "snakebite",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "d5b60b81-c141-490b-b3d7-a2d2b6e4a2bd.gif",
+      "Path": "Assets\\Images\\d5b60b81-c141-490b-b3d7-a2d2b6e4a2bd.gif",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/YzZiZGMwOTYtM2Y0YS00Mzk1LTlmZTktYmI1ZGIwYWYxNTQ0.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T18%3A49%3A18Z&ske=2026-12-19T19%3A04%3A18Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T19%3A04%3A18Z&sr=b&sp=r&sig=b7X2X0NvP1QjneyONBJkW6YWa%2F6%2BW%2F%2F%2B1nuoXIfxlbs%3D"
+    },
+    {
+      "Name": "climbingLadderV2",
+      "Schema": "i",
+      "IsSampleData": false,
+      "IsWritable": false,
+      "Type": "ResourceInfo",
+      "FileName": "6b90674b-7c90-488e-9a68-adc2df8ebc2c.gif",
+      "Path": "Assets\\Images\\6b90674b-7c90-488e-9a68-adc2df8ebc2c.gif",
+      "Content": "Image",
+      "ResourceKind": "LocalFile",
+      "RootPath": "https://dsprdil101cin.blob.core.windows.net/20ad246a-a107-41a0-af2a-199536f04f83-1/resource/NDlkZWI0NTAtOWEwZi00ZmFlLWE5NGUtMTg2M2FhMmE5NTE2.gif?skoid=58690ece-ec83-4ce2-9ce8-883d4d6a54ee&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T19%3A12%3A08Z&ske=2026-12-19T19%3A27%3A08Z&sks=b&skv=2023-01-03&sv=2023-01-03&spr=https&se=2026-12-19T19%3A27%3A08Z&sr=b&sp=r&sig=B0XU9AlelmQ%2FYPVV4dGEtJmAigqI8Infg2R67Wm2p4Y%3D"
     }
   ]
 }

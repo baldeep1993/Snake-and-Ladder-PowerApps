@@ -20,7 +20,7 @@ Screens:
           Control: GroupContainer@1.5.0
           Variant: AutoLayout
           Properties:
-            Fill: =RGBA(245, 245, 245, 1)
+            Fill: =RGBA(96,134,51,0.3)
             Height: =Parent.Height
             LayoutAlignItems: =LayoutAlignItems.Stretch
             LayoutDirection: =LayoutDirection.Vertical
@@ -35,7 +35,7 @@ Screens:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
-                  Fill: =RGBA(255, 255, 255, 1)
+                  Fill: =HeaderContainer1_2.Fill
                   FillPortions: =0
                   Height: =75
                   LayoutAlignItems: =LayoutAlignItems.Center
@@ -54,17 +54,21 @@ Screens:
                   - Header1:
                       Control: Header@0.0.44
                       Properties:
+                        Fill: =HeaderContainer1_2.Fill
+                        Font: =Font.Verdana
+                        IsLogoVisible: =false
                         LayoutMinHeight: =16
                         LayoutMinWidth: =16
                         Logo: ='Snake-unscreen_1'
                         OnSelectLogo: =Navigate(WelcomeScreen,ScreenTransition.CoverRight)
                         Title: |-
                           ="Snake & Ladder 🐍🪜"
+                        TitleFontSize: =30
             - MainContainer1:
                 Control: GroupContainer@1.5.0
                 Variant: AutoLayout
                 Properties:
-                  Fill: =RGBA(255, 255, 255, 1)
+                  Fill: =RGBA(96,134,51,0.7)
                   LayoutAlignItems: =LayoutAlignItems.Center
                   LayoutDirection: =LayoutDirection.Vertical
                   LayoutMinHeight: =16
@@ -82,6 +86,7 @@ Screens:
                       Control: GroupContainer@1.5.0
                       Variant: ManualLayout
                       Properties:
+                        Fill: =RGBA(96,134,51,0.5)
                         LayoutMinHeight: =16
                         LayoutMinWidth: =16
                       Children:
@@ -116,7 +121,7 @@ Screens:
                                                   Bottom
                                               ),
                                               Color.Green,
-                                              Color.White
+                                              Color.LightGoldenRodYellow
                                           )
                                       )
                                     Height: =Parent.TemplateHeight
@@ -175,12 +180,13 @@ Screens:
                             Properties:
                               Height: =61
                               OnSelect: |-
-                                =UpdateContext({playerAdicerollNumber:RandBetween(1,6)});
+                                =UpdateContext({playerATurnCounter:playerATurnCounter+1});
+                                UpdateContext({playerAdicerollNumber:RandBetween(1,6)});
                                 Collect(playerADiceRolls,playerAdicerollNumber);
                                 UpdateContext({playerATotalSum:Sum(playerADiceRolls,Value)});
                                 If(
                                     playerATotalSum > 100,
-                                    Notify($"You are going beyond the limit of the board 😆..Stay within Limit.Your dice number was {playerAdicerollNumber}",NotificationType.Warning);Remove(playerADiceRolls,Last(playerADiceRolls)),
+                                    Notify($"You are going beyond the limit of the board 😆..Stay within Limit.Your dice number was {playerAdicerollNumber}",NotificationType.Warning);Remove(playerADiceRolls,Last(playerADiceRolls));UpdateContext({playerATotalSum:Sum(playerADiceRolls,Value)}),
                                     If(
                                         playerATotalSum = 100,
                                         Notify("Game End..You are the winner",NotificationType.Success);
@@ -207,7 +213,7 @@ Screens:
                             Properties:
                               Height: =61
                               OnSelect: =UpdateContext({playerBdicerollNumber:RandBetween(1,6)})
-                              Text: ="Player B Dice Roll"
+                              Text: ="Computer Dice Roll"
                               Width: =206
                               X: =753
                               Y: =384
@@ -228,16 +234,17 @@ Screens:
                                 =If(
                                     playerATotalSum in ShowColumns(snumbers,Head),
                                     Collect(playerADiceRolls,LookUp(snumbers,Head=playerATotalSum).Step);
-                                    Notify("Snake Bite 🐍....HEAD SPINNING....",NotificationType.Information);
+                                    Concurrent(Notify("Snake Bite 🐍....Let's See where you fall 😆....",NotificationType.Information,1000),UpdateContext({showSnakeBitegif:true}));
                                     UpdateContext({playerATimer:false});UpdateContext({playerATimer:true}),
                                     If(
                                         playerATotalSum in ShowColumns(lnumbers,Bottom),
                                         Collect(playerADiceRolls,LookUp(lnumbers,Bottom=playerATotalSum).Step);
-                                        Notify("Ladder Found 🪜....CLIMBING QUICKLY....",NotificationType.Information);
+                                        Concurrent(Notify("Ladder Found 🪜....CLIMBING QUICKLY to a place 😆....",NotificationType.Information,1000),UpdateContext({showClimbingLaddergif:true}));
                                         UpdateContext({playerATimer:false});UpdateContext({playerATimer:true})
                                     )
                                 )
                               Text: ="hiddenplayerAbtn"
+                              Visible: =false
                               Width: =206
                               X: =1006
                               Y: =84
@@ -245,18 +252,36 @@ Screens:
                             Control: Timer@2.1.1
                             Properties:
                               Duration: =4000
-                              OnTimerEnd: =UpdateContext({playerATotalSum:Sum(playerADiceRolls,Value)})
+                              OnTimerEnd: |-
+                                =Concurrent(
+                                    UpdateContext({showSnakeBitegif: false}),
+                                    UpdateContext(
+                                        {
+                                            playerATotalSum: Sum(
+                                                playerADiceRolls,
+                                                Value
+                                            )
+                                        }
+                                    ),
+                                    UpdateContext({showClimbingLaddergif: false})
+                                )
                               Reset: =true
                               Start: =playerATimer
+                              Visible: =false
                               X: =1158
-                        - Table1:
+                        - playerATable:
                             Control: Table@1.0.278
                             Properties:
-                              Height: =441
+                              DateOnlyFormat: ='PowerAppsOneGrid.DateOnlyFormat'.None
+                              DateTimeFormat: ='PowerAppsOneGrid.DateTimeFormat'.None
+                              EnableMultipleSelection: ='PowerAppsOneGrid.EnableMultipleSelection'.Disable
+                              EnableRangeSelection: ='PowerAppsOneGrid.EnableRangeSelection'.Disable
+                              EnableSorting: ='PowerAppsOneGrid.EnableSorting'.Disable
+                              Height: =291
                               Items: =playerADiceRolls
                               Width: =328
-                              X: =989
-                              Y: =192
+                              X: =990
+                              Y: =8
                             Children:
                               - Value1:
                                   Control: TableDataField@1.5.0
@@ -270,6 +295,7 @@ Screens:
                         - Rectangle1:
                             Control: Rectangle@2.3.0
                             Properties:
+                              Fill: =RGBA(96,134,51,1)
                               Height: =596
                               Width: =3
                               X: =676
@@ -335,3 +361,74 @@ Screens:
                               Visible: =playagainScreen
                               X: =703
                               Y: =134
+                        - gif_snakebite:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =526
+                              Image: =snakebite
+                              Visible: =showSnakeBitegif
+                              Width: =583
+                              X: =40
+                              Y: =40
+                        - lbl_playerADiceRollNumber_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Size: =11
+                              Text: |-
+                                =$"PLAYER A TURNS: {playerATurnCounter}"
+                              Width: =206
+                              X: =753
+                              Y: =212
+                        - gif_climbingLadder:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =526
+                              Image: =climbingLadderV2
+                              Transparency: =
+                              Visible: =showClimbingLaddergif
+                              Width: =583
+                              X: =40
+                              Y: =55
+                        - comTable:
+                            Control: Table@1.0.278
+                            Properties:
+                              DateOnlyFormat: ='PowerAppsOneGrid.DateOnlyFormat'.None
+                              DateTimeFormat: ='PowerAppsOneGrid.DateTimeFormat'.None
+                              EnableRangeSelection: ='PowerAppsOneGrid.EnableRangeSelection'.Disable
+                              EnableSorting: ='PowerAppsOneGrid.EnableSorting'.Disable
+                              Height: =291
+                              Items: =playerADiceRolls
+                              ReflowBehavior: ='PowerAppsOneGrid.ReflowBehavior'.Reflow
+                              Width: =328
+                              X: =990
+                              Y: =325
+                            Children:
+                              - Value1_1:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Value"
+                                    FieldName: ="Value"
+                                    FieldType: ="n"
+                                    Order: =1
+      - btn_playerADiceRoll_1:
+          Control: Classic/Button@2.2.0
+          Properties:
+            Fill: =RGBA(96,134,51,1)
+            OnSelect: |-
+              =Concurrent(
+                  UpdateContext({playerATurnCounter:Blank()}),
+                  UpdateContext({playerAdicerollNumber:Blank()}),
+                  Clear(playerADiceRolls),
+                  UpdateContext({playerATotalSum:Blank()}),
+                  UpdateContext({showClimbingLaddergif:false}),
+                  UpdateContext({showSnakeBitegif:false}),
+                  UpdateContext({playagainScreen:false})
+              );
+              Notify("Game has been Reset. Start Fresh....",NotificationType.Information,1000)
+            Text: ="Reset Game"
+            Width: =134
+            X: =1140
+            Y: =33

@@ -16,7 +16,7 @@ App:
           {Head: 95, Tail: 56, Step: -39},
           {Head: 89, Tail: 53, Step: -36},
           {Head: 76, Tail: 43, Step: -33},
-          {Head: 66, Tail: 45, Step: -21},
+          {Head: 65, Tail: 45, Step: -20},
           {Head: 54, Tail: 34, Step: -20},
           {Head: 27, Tail: 5, Step: -22}
       );ClearCollect(
@@ -24,7 +24,7 @@ App:
           {Top: 25, Bottom: 4, Step: 21},
           {Top: 46, Bottom: 13, Step: 33},
           {Top: 42, Bottom: 21, Step: 21},
-          {Top: 66, Bottom: 34, Step: 32},
+          {Top: 66, Bottom: 35, Step: 31},
           {Top: 67, Bottom: 48, Step: 19},
           {Top: 72, Bottom: 52, Step: 20},
           {Top: 92, Bottom: 74, Step: 18},
