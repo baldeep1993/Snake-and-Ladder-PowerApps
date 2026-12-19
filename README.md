@@ -61,8 +61,15 @@ The main deliverable is the Power Apps `.msapp` file:
 
 ```text
 SnakeAndLadder/
-├── Snake&LadderV2.msapp
-└── README.md
+│
+├── README.md
+│
+├── App/
+│   └── SnakeAndLadder.msapp
+│
+└── Screenshots/
+    ├── GameScreen.png
+    ├── WelcomeScreen.png
 ```
 
 The `.msapp` file contains the app screens, controls, formulas, and media assets.
