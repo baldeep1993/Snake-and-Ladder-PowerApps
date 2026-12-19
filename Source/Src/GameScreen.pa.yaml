@@ -11,10 +11,19 @@ Screens:
     Properties:
       OnVisible: |-
         =Concurrent(
-            Clear(playerADiceRolls),
+            UpdateContext({playerATurnCounter:Blank()}),
             UpdateContext({playerAdicerollNumber:Blank()}),
-            UpdateContext({playerATotalSum:Blank()})
-        )
+            Clear(playerADiceRolls),
+            UpdateContext({playerATotalSum:Blank()}),
+            UpdateContext({showClimbingLaddergif:false}),
+            UpdateContext({showSnakeBitegif:false}),
+            UpdateContext({playagainScreen:false}),
+            UpdateContext({comTurnCounter:Blank()}),
+            UpdateContext({comDiceRollNumber:Blank()}),
+            Clear(comDiceRolls),
+            UpdateContext({comTotalSum:Blank()})
+        );
+        Notify("Player A you will start the Game. All The Best 🙂",NotificationType.Information,2000)
     Children:
       - ScreenContainer1:
           Control: GroupContainer@1.5.0
@@ -175,6 +184,17 @@ Screens:
                                     Width: =40
                                     X: =Parent.TemplateWidth/2-Self.Width/2
                                     Y: =Parent.TemplateHeight/2-Self.Height/2
+                              - img_playerCom:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    DisplayMode: =DisplayMode.View
+                                    Height: =40
+                                    Image: =PlayerB
+                                    OnSelect: =Select(Parent)
+                                    Visible: =ThisItem.Value =comTotalSum
+                                    Width: =40
+                                    X: =Parent.TemplateWidth/2-Self.Width/2
+                                    Y: =Parent.TemplateHeight/2-Self.Height/2
                         - btn_playerADiceRoll:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -186,7 +206,11 @@ Screens:
                                 UpdateContext({playerATotalSum:Sum(playerADiceRolls,Value)});
                                 If(
                                     playerATotalSum > 100,
-                                    Notify($"You are going beyond the limit of the board 😆..Stay within Limit.Your dice number was {playerAdicerollNumber}",NotificationType.Warning);Remove(playerADiceRolls,Last(playerADiceRolls));UpdateContext({playerATotalSum:Sum(playerADiceRolls,Value)}),
+                                    Notify($"You are going beyond the limit of the board 😆..Stay within Limit.Your dice number was {playerAdicerollNumber}",NotificationType.Warning);
+                                    Remove(playerADiceRolls,Last(playerADiceRolls));
+                                    UpdateContext({playerATotalSum:Sum(playerADiceRolls,Value)});
+                                    UpdateContext({delayTimer:false});
+                                    UpdateContext({delayTimer:true}),
                                     If(
                                         playerATotalSum = 100,
                                         Notify("Game End..You are the winner",NotificationType.Success);
@@ -195,6 +219,10 @@ Screens:
                                         Select(hiddenPlayerAbtn)
                                     )
                                 )
+                              RadiusBottomLeft: =50
+                              RadiusBottomRight: =50
+                              RadiusTopLeft: =50
+                              RadiusTopRight: =50
                               Text: ="Player A Dice Roll"
                               Width: =206
                               X: =753
@@ -208,24 +236,46 @@ Screens:
                               Width: =206
                               X: =753
                               Y: =170
-                        - btn_playerBDiceRoll:
+                        - btn_COMDiceRoll:
                             Control: Classic/Button@2.2.0
                             Properties:
+                              DisplayMode: =DisplayMode.View
                               Height: =61
-                              OnSelect: =UpdateContext({playerBdicerollNumber:RandBetween(1,6)})
+                              OnSelect: |-
+                                =UpdateContext({comTurnCounter:comTurnCounter+1});
+                                UpdateContext({comDiceRollNumber:RandBetween(1,6)});
+                                Collect(comDiceRolls,comDiceRollNumber);
+                                UpdateContext({comTotalSum:Sum(comDiceRolls,Value)});
+                                If(
+                                    comTotalSum > 100,
+                                    Notify($"You are going beyond the limit of the board 😆..Stay within Limit.Your dice number was {playerAdicerollNumber}",NotificationType.Warning);
+                                    Remove(comDiceRolls,Last(comDiceRolls));
+                                    UpdateContext({comTotalSum:Sum(comDiceRolls,Value)}),
+                                    If(
+                                        comTotalSum = 100,
+                                        Notify("Game End..Computer is the winner 🖥️",NotificationType.Success);
+                                        UpdateContext({playagainScreen:false});
+                                        UpdateContext({playagainScreen:true}),
+                                        Select(hiddencombtn)
+                                    )
+                                )
+                              RadiusBottomLeft: =50
+                              RadiusBottomRight: =50
+                              RadiusTopLeft: =50
+                              RadiusTopRight: =50
                               Text: ="Computer Dice Roll"
                               Width: =206
                               X: =753
                               Y: =384
-                        - lbl_playerBDiceRollNumber:
+                        - lbl_COMDiceRollNumber:
                             Control: Label@2.5.1
                             Properties:
                               Align: =Align.Center
                               Fill: =RGBA(214, 221, 224, 1)
-                              Text: =playerAdicerollNumber
+                              Text: =comDiceRollNumber
                               Width: =206
                               X: =753
-                              Y: =478
+                              Y: =469
                         - hiddenPlayerAbtn:
                             Control: Classic/Button@2.2.0
                             Properties:
@@ -242,7 +292,8 @@ Screens:
                                         Concurrent(Notify("Ladder Found 🪜....CLIMBING QUICKLY to a place 😆....",NotificationType.Information,1000),UpdateContext({showClimbingLaddergif:true}));
                                         UpdateContext({playerATimer:false});UpdateContext({playerATimer:true})
                                     )
-                                )
+                                );
+                                UpdateContext({delayTimer:false});UpdateContext({delayTimer:true})
                               Text: ="hiddenplayerAbtn"
                               Visible: =false
                               Width: =206
@@ -300,6 +351,112 @@ Screens:
                               Width: =3
                               X: =676
                               Y: =20
+                        - gif_snakebite:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =526
+                              Image: =snakebite
+                              Visible: =showSnakeBitegif
+                              Width: =583
+                              X: =40
+                              Y: =40
+                        - lbl_playerAturnCounter:
+                            Control: Label@2.5.1
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Size: =11
+                              Text: |-
+                                =$"PLAYER A TURNS: {playerATurnCounter}"
+                              Width: =206
+                              X: =753
+                              Y: =212
+                        - gif_climbingLadder:
+                            Control: Image@2.2.3
+                            Properties:
+                              Height: =526
+                              Image: =climbingLadderV2
+                              Transparency: =
+                              Visible: =showClimbingLaddergif
+                              Width: =583
+                              X: =40
+                              Y: =55
+                        - comTable:
+                            Control: Table@1.0.278
+                            Properties:
+                              DateOnlyFormat: ='PowerAppsOneGrid.DateOnlyFormat'.None
+                              DateTimeFormat: ='PowerAppsOneGrid.DateTimeFormat'.None
+                              EnableRangeSelection: ='PowerAppsOneGrid.EnableRangeSelection'.Disable
+                              EnableSorting: ='PowerAppsOneGrid.EnableSorting'.Disable
+                              Height: =291
+                              Items: =comDiceRolls
+                              ReflowBehavior: ='PowerAppsOneGrid.ReflowBehavior'.Reflow
+                              Width: =328
+                              X: =990
+                              Y: =343
+                            Children:
+                              - Value1_1:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Value"
+                                    FieldName: ="Value"
+                                    FieldType: ="n"
+                                    Order: =1
+                        - lbl_comTurnCounter:
+                            Control: Label@2.5.1
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Size: =11
+                              Text: |-
+                                =$"COMPUTER TURNS: {comTurnCounter}"
+                              Width: =206
+                              X: =753
+                              Y: =517
+                        - timer_COM:
+                            Control: Timer@2.1.1
+                            Properties:
+                              Duration: =4000
+                              OnTimerEnd: |-
+                                =Concurrent(
+                                    UpdateContext({showSnakeBitegif: false}),
+                                    UpdateContext(
+                                        {
+                                            comTotalSum: Sum(
+                                                comDiceRolls,
+                                                Value
+                                            )
+                                        }
+                                    ),
+                                    UpdateContext({showClimbingLaddergif: false})
+                                )
+                              Reset: =true
+                              Start: =timer_COM
+                              Visible: =false
+                              X: =1158
+                              Y: =60
+                        - hiddencombtn:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              Height: =61
+                              OnSelect: |-
+                                =If(
+                                    comTotalSum in ShowColumns(snumbers,Head),
+                                    Collect(comDiceRolls,LookUp(snumbers,Head=comTotalSum).Step);
+                                    Concurrent(Notify("Snake Bite 🐍....Let's See where you fall 😆....",NotificationType.Information,1000),UpdateContext({showSnakeBitegif:true}));
+                                    UpdateContext({timer_COM:false});UpdateContext({timer_COM:true}),
+                                    If(
+                                        comTotalSum in ShowColumns(lnumbers,Bottom),
+                                        Collect(comDiceRolls,LookUp(lnumbers,Bottom=comTotalSum).Step);
+                                        Concurrent(Notify("Ladder Found 🪜....CLIMBING QUICKLY to a place 😆....",NotificationType.Information,1000),UpdateContext({showClimbingLaddergif:true}));
+                                        UpdateContext({timer_COM:false});UpdateContext({timer_COM:true})
+                                    )
+                                )
+                              Text: ="hiddenplayerAbtn"
+                              Visible: =false
+                              Width: =206
+                              X: =1006
+                              Y: =384
                         - Rectangle2:
                             Control: Rectangle@2.3.0
                             Group: grp_playagainWindow
@@ -341,10 +498,20 @@ Screens:
                               Fill: =Color.Black
                               OnSelect: |-
                                 =Concurrent(
-                                    Clear(playerADiceRolls),
+                                    UpdateContext({playerATurnCounter:Blank()}),
                                     UpdateContext({playerAdicerollNumber:Blank()}),
-                                    UpdateContext({playerATotalSum:Blank()})
-                                )
+                                    Clear(playerADiceRolls),
+                                    UpdateContext({playerATotalSum:Blank()}),
+                                    UpdateContext({showClimbingLaddergif:false}),
+                                    UpdateContext({showSnakeBitegif:false}),
+                                    UpdateContext({playagainScreen:false}),
+                                    UpdateContext({comTurnCounter:Blank()}),
+                                    UpdateContext({comDiceRollNumber:Blank()}),
+                                    Clear(comDiceRolls),
+                                    UpdateContext({comTotalSum:Blank()}),
+                                    UpdateContext({delayTimer:false})
+                                );
+                                Notify("Let's Play Again....",NotificationType.Information,1000)
                               Text: ="YES"
                               Visible: =playagainScreen
                               X: =481
@@ -361,59 +528,7 @@ Screens:
                               Visible: =playagainScreen
                               X: =703
                               Y: =134
-                        - gif_snakebite:
-                            Control: Image@2.2.3
-                            Properties:
-                              Height: =526
-                              Image: =snakebite
-                              Visible: =showSnakeBitegif
-                              Width: =583
-                              X: =40
-                              Y: =40
-                        - lbl_playerADiceRollNumber_1:
-                            Control: Label@2.5.1
-                            Properties:
-                              Fill: =RGBA(255, 255, 255, 1)
-                              Size: =11
-                              Text: |-
-                                =$"PLAYER A TURNS: {playerATurnCounter}"
-                              Width: =206
-                              X: =753
-                              Y: =212
-                        - gif_climbingLadder:
-                            Control: Image@2.2.3
-                            Properties:
-                              Height: =526
-                              Image: =climbingLadderV2
-                              Transparency: =
-                              Visible: =showClimbingLaddergif
-                              Width: =583
-                              X: =40
-                              Y: =55
-                        - comTable:
-                            Control: Table@1.0.278
-                            Properties:
-                              DateOnlyFormat: ='PowerAppsOneGrid.DateOnlyFormat'.None
-                              DateTimeFormat: ='PowerAppsOneGrid.DateTimeFormat'.None
-                              EnableRangeSelection: ='PowerAppsOneGrid.EnableRangeSelection'.Disable
-                              EnableSorting: ='PowerAppsOneGrid.EnableSorting'.Disable
-                              Height: =291
-                              Items: =playerADiceRolls
-                              ReflowBehavior: ='PowerAppsOneGrid.ReflowBehavior'.Reflow
-                              Width: =328
-                              X: =990
-                              Y: =325
-                            Children:
-                              - Value1_1:
-                                  Control: TableDataField@1.5.0
-                                  Variant: textualColumn
-                                  IsLocked: true
-                                  Properties:
-                                    FieldDisplayName: ="Value"
-                                    FieldName: ="Value"
-                                    FieldType: ="n"
-                                    Order: =1
-      - btn_playerADiceRoll_1:
+      - btn_resetGame:
           Control: Classic/Button@2.2.0
           Properties:
             Fill: =RGBA(96,134,51,1)
@@ -425,10 +540,25 @@ Screens:
                   UpdateContext({playerATotalSum:Blank()}),
                   UpdateContext({showClimbingLaddergif:false}),
                   UpdateContext({showSnakeBitegif:false}),
-                  UpdateContext({playagainScreen:false})
+                  UpdateContext({playagainScreen:false}),
+                  UpdateContext({comTurnCounter:Blank()}),
+                  UpdateContext({comDiceRollNumber:Blank()}),
+                  Clear(comDiceRolls),
+                  UpdateContext({comTotalSum:Blank()}),
+                  UpdateContext({delayTimer:false})
               );
               Notify("Game has been Reset. Start Fresh....",NotificationType.Information,1000)
             Text: ="Reset Game"
             Width: =134
             X: =1140
+            Y: =33
+      - timer_delaybetweenplayerTurns:
+          Control: Timer@2.1.1
+          Properties:
+            Duration: =3000
+            OnTimerEnd: =Select(btn_COMDiceRoll)
+            Reset: =true
+            Start: =delayTimer
+            Visible: =false
+            X: =688
             Y: =33
